@@ -6,7 +6,7 @@
 <setting alwaysvectorfont="no"/>
 <setting verticaltext="up"/>
 </settings>
-<grid distance="1" unitdist="mm" unit="mm" style="lines" multiple="1" display="yes" altdistance="5" altunitdist="mil" altunit="mil"/>
+<grid distance="0.1" unitdist="inch" unit="inch" style="lines" multiple="1" display="no" altdistance="0.01" altunitdist="inch" altunit="inch"/>
 <layers>
 <layer number="1" name="Top" color="4" fill="1" visible="yes" active="yes"/>
 <layer number="2" name="Route2" color="16" fill="1" visible="no" active="yes"/>
@@ -180,6 +180,8 @@
 <layer number="249" name="Edge" color="7" fill="1" visible="no" active="yes"/>
 <layer number="250" name="Descript" color="3" fill="1" visible="no" active="no"/>
 <layer number="251" name="SMDround" color="12" fill="11" visible="no" active="no"/>
+<layer number="252" name="BR-BS" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="253" name="BR-LS" color="7" fill="1" visible="yes" active="yes"/>
 <layer number="254" name="cooling" color="7" fill="1" visible="no" active="yes"/>
 <layer number="255" name="routoute" color="7" fill="1" visible="yes" active="yes"/>
 </layers>
@@ -343,6 +345,16 @@
 <circle x="0" y="3" radius="0.5" width="0" layer="21"/>
 <rectangle x1="-0.5" y1="3" x2="0.5" y2="3.5" layer="21"/>
 <text x="-6" y="-3" size="0.8" layer="21" font="vector" ratio="10" rot="R90" align="center-left">&gt;NAME</text>
+</package>
+<package name="SOD-882">
+<smd name="C" x="-0.4" y="0" dx="0.6" dy="0.6" layer="1"/>
+<smd name="A" x="0.4" y="0" dx="0.6" dy="0.6" layer="1"/>
+<wire x1="-0.5" y1="-0.3" x2="0.5" y2="-0.3" width="0" layer="51"/>
+<wire x1="0.5" y1="-0.3" x2="0.5" y2="0.3" width="0" layer="51"/>
+<wire x1="0.5" y1="0.3" x2="-0.5" y2="0.3" width="0" layer="51"/>
+<wire x1="-0.5" y1="0.3" x2="-0.5" y2="-0.3" width="0" layer="51"/>
+<text x="1" y="0" size="0.8" layer="25" font="vector" ratio="10" rot="SR0" align="center-left">&gt;NAME</text>
+<wire x1="-0.9" y1="0.2" x2="-0.9" y2="-0.2" width="0.127" layer="21"/>
 </package>
 </packages>
 <symbols>
@@ -686,6 +698,22 @@
 <technology name="06"/>
 <technology name="08"/>
 <technology name="10"/>
+</technologies>
+</device>
+</devices>
+</deviceset>
+<deviceset name="PMEG3010ESBYL" prefix="D">
+<gates>
+<gate name="G$1" symbol="SCHOTTKY" x="0" y="0"/>
+</gates>
+<devices>
+<device name="" package="SOD-882">
+<connects>
+<connect gate="G$1" pin="A" pad="A"/>
+<connect gate="G$1" pin="C" pad="C"/>
+</connects>
+<technologies>
+<technology name=""/>
 </technologies>
 </device>
 </devices>
